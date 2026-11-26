@@ -1,0 +1,80 @@
+title: AV/EDR Evasion Lab — Defensive Detection Ideas
+id: 7f3c1a10-0f2a-4a1b-9f21-av-edr-lab
+description: >
+  Sigma-style rules for telemetry patterns described in REPORT.md.
+  These are detection ideas for a lab SIEM and must be tuned to local schemas.
+status: experimental
+level: medium
+
+rules:
+  - id: direct-syscall-unbacked-caller
+    title: Sensitive syscall from unbacked caller
+    description: Detects syscall telemetry whose caller module is unbacked or missing.
+    logsource:
+      product: windows
+      service: sysmon
+    detection:
+      selection:
+        event_id: 10
+        caller_module: unbacked
+      condition: selection
+    level: high
+    tags:
+      - attack.defense-evasion
+      - technique.direct-syscall
+
+  - id: suspended-process-cross-process-write
+    title: Suspended process followed by cross-process memory write
+    description: Correlates suspended process creation with VM write access to another process.
+    logsource:
+      product: windows
+      service: sysmon
+    detection:
+      selection_create:
+        event_id: 1
+        suspended: true
+      selection_access:
+        event_id: 10
+        access_mask:
+          - PROCESS_VM_WRITE
+          - PROCESS_VM_OPERATION
+      condition: selection_create and selection_access
+    level: high
+    tags:
+      - attack.defense-evasion
+      - attack.t1055
+      - technique.process-hollowing
+
+  - id: unbacked-executable-image-load
+    title: Executable memory without disk backing
+    description: Detects image/memory telemetry marked as unbacked and executable.
+    logsource:
+      product: windows
+      service: sysmon
+    detection:
+      selection:
+        event_id: 7
+        memory_backing: unbacked
+        executable: true
+      condition: selection
+    level: high
+    tags:
+      - attack.defense-evasion
+      - attack.t1620
+      - technique.reflective-loading
+
+  - id: image-path-mismatch
+    title: Running image differs from process path
+    description: Detects a process whose loaded image path disagrees with its executable path.
+    logsource:
+      product: windows
+      service: sysmon
+    detection:
+      selection:
+        event_id: 7
+        image_mismatch: true
+      condition: selection
+    level: high
+    tags:
+      - attack.defense-evasion
+      - technique.process-hollowing

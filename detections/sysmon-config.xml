@@ -1,0 +1,42 @@
+<Sysmon schemaversion="4.90">
+  <Configuration>
+    <HashAlgorithms>sha256</HashAlgorithms>
+    <EventIDFilter>
+      <EventID>1</EventID>    <!-- ProcessCreate -->
+      <EventID>7</EventID>    <!-- ImageLoad -->
+      <EventID>8</EventID>    <!-- CreateRemoteThread -->
+      <EventID>10</EventID>   <!-- ProcessAccess -->
+      <EventID>11</EventID>   <!-- FileCreate -->
+    </EventIDFilter>
+  </Configuration>
+
+  <EventFiltering>
+    <ProcessCreate onmatch="include">
+      <CommandLine condition="contains">powershell</CommandLine>
+      <CommandLine condition="contains">cmd.exe</CommandLine>
+      <CommandLine condition="contains">rundll32</CommandLine>
+      <CommandLine condition="contains">regsvr32</CommandLine>
+    </ProcessCreate>
+
+    <ImageLoad onmatch="include">
+      <ImageLoaded condition="contains">Temp</ImageLoaded>
+      <ImageLoaded condition="contains">AppData</ImageLoaded>
+      <ImageLoaded condition="contains">ProgramData</ImageLoaded>
+    </ImageLoad>
+
+    <CreateRemoteThread onmatch="include">
+      <TargetImage condition="end with">exe</TargetImage>
+    </CreateRemoteThread>
+
+    <ProcessAccess onmatch="include">
+      <GrantedAccess condition="contains">0x1F</GrantedAccess>
+      <GrantedAccess condition="contains">0x20</GrantedAccess>
+      <GrantedAccess condition="contains">0x40</GrantedAccess>
+    </ProcessAccess>
+
+    <FileCreate onmatch="include">
+      <TargetFilename condition="contains">Temp</TargetFilename>
+      <TargetFilename condition="contains">AppData</TargetFilename>
+    </FileCreate>
+  </EventFiltering>
+</Sysmon>

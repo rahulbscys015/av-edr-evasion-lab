@@ -1,0 +1,76 @@
+{
+  "summary": {
+    "events_read": 21,
+    "findings": 9,
+    "by_technique": {
+      "direct_syscall": 3,
+      "process_hollowing": 4,
+      "reflective_loading": 2
+    }
+  },
+  "findings": [
+    {
+      "timestamp": "2026-11-26T22:41:47+00:00",
+      "technique": "direct_syscall",
+      "reason": "sensitive syscall from unbacked caller",
+      "process": "lab-host.exe",
+      "event_id": 10
+    },
+    {
+      "timestamp": "2026-11-26T22:41:48+00:00",
+      "technique": "direct_syscall",
+      "reason": "sensitive syscall from unbacked caller",
+      "process": "lab-host.exe",
+      "event_id": 10
+    },
+    {
+      "timestamp": "2026-11-26T22:41:49+00:00",
+      "technique": "direct_syscall",
+      "reason": "sensitive syscall from unbacked caller",
+      "process": "lab-host.exe",
+      "event_id": 10
+    },
+    {
+      "timestamp": "2026-11-26T22:41:57+00:00",
+      "technique": "process_hollowing",
+      "reason": "suspended process or image/path mismatch",
+      "process": "svchost.exe",
+      "event_id": 1
+    },
+    {
+      "timestamp": "2026-11-26T22:41:58+00:00",
+      "technique": "process_hollowing",
+      "reason": "cross-process write after suspended create",
+      "process": "lab-host.exe",
+      "event_id": 10
+    },
+    {
+      "timestamp": "2026-11-26T22:41:59+00:00",
+      "technique": "process_hollowing",
+      "reason": "suspended process or image/path mismatch",
+      "process": "svchost.exe",
+      "event_id": 7
+    },
+    {
+      "timestamp": "2026-11-26T22:42:00+00:00",
+      "technique": "process_hollowing",
+      "reason": "labelled technique event",
+      "process": "lab-host.exe",
+      "event_id": 8
+    },
+    {
+      "timestamp": "2026-11-26T22:42:07+00:00",
+      "technique": "reflective_loading",
+      "reason": "unbacked executable memory",
+      "process": "lab-host.exe",
+      "event_id": 10
+    },
+    {
+      "timestamp": "2026-11-26T22:42:08+00:00",
+      "technique": "reflective_loading",
+      "reason": "unbacked executable memory",
+      "process": "lab-host.exe",
+      "event_id": 7
+    }
+  ]
+}
